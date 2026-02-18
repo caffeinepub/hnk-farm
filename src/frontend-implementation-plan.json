@@ -1,0 +1,380 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "HNK Farm luxury marketing site (frontend-only UI, pages, animations, and form/reservation flows)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Global luxury layout with transparent-to-solid header, nav micro-interactions, CTA, and minimal footer.",
+      "acceptanceCriteria": [
+        "Header is transparent at top of the homepage and becomes solid with a thin divider after scrolling past the hero threshold.",
+        "Nav hover shows a muted-gold underline that animates growing from center.",
+        "Primary “Reserve Harvest” CTA is visually distinct (gold-outline + subtle hover fill) and present in the header.",
+        "Footer matches luxury minimal spec: dark charcoal background, thin gold divider, cream text, includes location and nav links and copyright."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell that wires the global layout (header/footer) around routed pages and supports scroll-to-anchor navigation for header links. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "create",
+          "description": "Implement the luxury header: transparent over hero, becomes solid on scroll with thin 1px divider; serif logo text “HNK Farm”; nav links; and primary “Reserve Harvest” outlined gold CTA with subtle hover fill and focus states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteFooter.tsx",
+          "operation": "create",
+          "description": "Implement the luxury minimal footer (dark charcoal background, thin gold divider, cream text, location + nav links + copyright) consistent with the theme. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useHeaderScrollState.ts",
+          "operation": "create",
+          "description": "Add a small hook to compute header style state (transparent vs solid) based on scroll position relative to the hero threshold. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global CSS utilities for the nav underline grow-from-center micro-interaction, smooth scrolling behavior, and base typography defaults aligned to the luxury spec. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Homepage with the full emotional-flow section stack (hero, editorial story, collection tabs/grid, timeline preview, founders, direct circle, testimonials, final CTA).",
+      "acceptanceCriteria": [
+        "Homepage renders all sections in the order described with generous whitespace and a max-width container of 1280px where appropriate.",
+        "Hero fills the viewport height, includes a visible gradient overlay, two CTAs, and a scroll indicator.",
+        "Collection section supports switching between Apple/Pear/Plum tabs and updates the grid accordingly.",
+        "Product cards show muted-gold “Limited Harvest” badge and have a gentle hover zoom effect.",
+        "All user-facing text is in English and matches the wireframe labels/headlines (or close equivalents where needed)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Build the homepage sections in the required order, using the generated images as hero/story/collection media: frontend/public/assets/generated/hnk-hero-orchard.dim_2400x1400.png and frontend/public/assets/generated/hnk-orchard-house-portrait.dim_1600x2000.png, plus product images for the grid. Include hero CTAs (“Explore the Orchard”, “Reserve”), scroll indicator, and section anchors for header smooth-scroll where applicable. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/home/HeroSection.tsx",
+          "operation": "create",
+          "description": "Implement full-viewport cinematic hero with a subtle dark gradient overlay over frontend/public/assets/generated/hnk-hero-orchard.dim_2400x1400.png, centered serif headline/subheadline, two CTAs, and a soft scroll-indicator arrow. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/home/OrchardHouseSection.tsx",
+          "operation": "create",
+          "description": "Implement the asymmetrical editorial story block with portrait image left (frontend/public/assets/generated/hnk-orchard-house-portrait.dim_1600x2000.png) and text right (“Since 1986”, “A Family Orchard”, “Founded on Health”, quote paragraph, thin gold divider, “Read More” CTA). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/home/CollectionPreviewSection.tsx",
+          "operation": "create",
+          "description": "Implement category tabs (Apple/Pear/Plum) and premium product card grid with muted-gold “Limited Harvest” badge, harvest month/window, tasting notes, hover zoom (~1.02), and “View Details” navigation into product detail routes. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/home/TimelinePreviewSection.tsx",
+          "operation": "create",
+          "description": "Implement homepage preview for “The Ritual of Growth” (Winter/Spring/Summer/Harvest) with poetic text and imagery placeholders that align with the Journey page theme. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/home/DirectCircleSection.tsx",
+          "operation": "create",
+          "description": "Implement the homepage “Direct Circle” section with the same form fields as the dedicated page and an estate-green background treatment. Wire submission to backend via React Query. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/home/TestimonialsSection.tsx",
+          "operation": "create",
+          "description": "Implement “From Our Patrons” testimonials with elegant typography and attribution, without star-rating UI clutter. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/home/FinalCtaSection.tsx",
+          "operation": "create",
+          "description": "Implement the final reservation reinforcement CTA area that routes users into the reservation entry point. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/common/Section.tsx",
+          "operation": "create",
+          "description": "Create a reusable section wrapper enforcing luxury spacing, container width behavior (1280px where appropriate), and consistent anchor IDs for smooth-scroll navigation. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Luxury scroll/reveal animations: section fade-ins, sequential timeline reveals, and subtle parallax with reduced-motion support.",
+      "acceptanceCriteria": [
+        "Primary sections fade in as they enter the viewport with a slow, smooth animation.",
+        "Bloom-to-Harvest phases animate in sequentially on scroll, and each phase includes an image + poetic text.",
+        "Parallax effect is subtle and does not cause layout shift; animations respect reduced-motion preferences where feasible."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useRevealOnScroll.ts",
+          "operation": "create",
+          "description": "Add a hook (IntersectionObserver-based) to apply slow fade-in (~0.6s easing) as sections enter viewport, with reduced-motion preference support. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSequentialReveal.ts",
+          "operation": "create",
+          "description": "Add a hook to reveal a list of timeline phases one at a time as the user scrolls through the timeline container, respecting reduced-motion preferences. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useParallax.ts",
+          "operation": "create",
+          "description": "Add a subtle parallax hook for phase imagery that avoids layout shifts and can be disabled for reduced-motion users. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add global animation utility classes (fade-in, reveal states, easing) and reduced-motion fallbacks used by reveal/parallax hooks across homepage and Journey. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Wire reveal and sequential timeline animations into the homepage sections and the timeline preview without harming performance or readability. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Dedicated Journey page expanding Bloom-to-Harvest into four full-bleed editorial phases with parallax/reveal behavior.",
+      "acceptanceCriteria": [
+        "Visiting the “Journey” route displays four distinct phases with full-bleed imagery and poetic text.",
+        "The page uses editorial typography and generous spacing consistent with the homepage.",
+        "Phase transitions/reveals occur smoothly while scrolling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/JourneyPage.tsx",
+          "operation": "create",
+          "description": "Create the Journey route page rendering four full-bleed phases (Winter/Spring/Summer/Harvest) with editorial text and subtle reveal/parallax behavior; use generated images: frontend/public/assets/generated/hnk-journey-winter.dim_2400x1400.png, frontend/public/assets/generated/hnk-journey-spring.dim_2400x1400.png, frontend/public/assets/generated/hnk-journey-summer.dim_2400x1400.png, frontend/public/assets/generated/hnk-journey-harvest.dim_2400x1400.png. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/journey/JourneyPhase.tsx",
+          "operation": "create",
+          "description": "Create a reusable phase component (full-bleed image + poetic editorial text) that integrates reveal and parallax hooks consistently. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the “Journey” page into routing and ensure the header navigation “Journey” link navigates to this route. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Collection page + Product Detail pages with luxury layout, quantity selector, confirm reservation action, and below-the-fold editorial blocks.",
+      "acceptanceCriteria": [
+        "Collection page displays products with large imagery and minimal copy; no prominent pricing UI is shown.",
+        "Product detail page matches the two-column layout with required fields and a working quantity selector.",
+        "Clicking “View Details” from the grid navigates to the corresponding product detail page.",
+        "Below-the-fold product detail includes: mini journey snippet, soil philosophy block, and related fruits section."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CollectionPage.tsx",
+          "operation": "create",
+          "description": "Create the Collection route page listing seasonal fruits with large imagery and minimal copy (no loud pricing), reusing the same dataset as the homepage tabs and linking to product detail routes. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "create",
+          "description": "Create the Product Detail route page with luxury two-column layout (large image left, info right: name, harvest window, tasting notes, elevation), quantity selector, and primary “Confirm Reservation” action; below include mini journey snippet, soil philosophy text block, and related seasonal fruits. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/products/QuantitySelector.tsx",
+          "operation": "create",
+          "description": "Implement a refined quantity selector component (accessible controls, keyboard/focus states) used on product detail pages. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/products/RelatedProducts.tsx",
+          "operation": "create",
+          "description": "Implement a related fruits section using the same minimal luxury product card style and routing to product detail pages. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Collection and Product Detail routes into routing, and ensure “View Details” navigations resolve to the correct Product Detail route. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Founders section with three black-and-white portraits, serif names, quotes, and muted-gold accents.",
+      "acceptanceCriteria": [
+        "Founders section shows three B&W portraits with names and short quotes.",
+        "Typography and spacing match the luxury editorial feel; accents use muted gold."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/home/FoundersSection.tsx",
+          "operation": "create",
+          "description": "Implement the Founders section with three B&W portraits using generated images: frontend/public/assets/generated/hnk-founder-1-bw.dim_1000x1200.png, frontend/public/assets/generated/hnk-founder-2-bw.dim_1000x1200.png, frontend/public/assets/generated/hnk-founder-3-bw.dim_1000x1200.png; include serif names, short quotes, and small muted-gold underline accents with editorial spacing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Wire the Founders section into the homepage section order and anchor navigation (if header link targets an on-page section). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Direct Circle section + dedicated page with luxury form, estate-green background, validation, submission, and success state.",
+      "acceptanceCriteria": [
+        "Direct Circle page renders the specified form fields and validates basic required inputs (at least name + email).",
+        "On submit, the request is persisted to the backend and the UI shows a success state.",
+        "Estate-green background treatment is applied to the Direct Circle area while maintaining readability."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DirectCirclePage.tsx",
+          "operation": "create",
+          "description": "Create the dedicated “Direct Circle” route page with estate-green background and the specified form fields (Name, Email, Message, Preferred fruit interest) and a “Request Access” submit button, including basic validation and success state. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/forms/DirectCircleForm.tsx",
+          "operation": "create",
+          "description": "Implement a reusable Direct Circle form component (used on homepage section and dedicated page) with validation (at least name + email) and polished success/error states. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitDirectCircleRequest.ts",
+          "operation": "create",
+          "description": "Add a React Query mutation hook that calls the backend capability submitDirectCircleRequest and returns the created record id for success UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Ensure the homepage Direct Circle section uses the shared form component and shares consistent success state behavior with the dedicated page. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the “Direct Circle” route into routing and ensure the header navigation “Direct Circle” link navigates to the correct route/anchor behavior. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Contact page/section in luxury style and testimonials section without star clutter.",
+      "acceptanceCriteria": [
+        "Testimonials section displays quotes with attribution (e.g., city) in an elegant, minimal style without star icons.",
+        "Contact route/section exists and matches site typography and spacing conventions."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Create a luxury-styled Contact route page with refined typography and spacing aligned with the rest of the site (English-only). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Ensure homepage includes the Patron testimonials section “From Our Patrons” and any Contact anchor section if the header link targets on-page content. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Contact route into routing and ensure the header navigation “Contact” link routes correctly (route and/or smooth-scroll to section where applicable). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Global luxury theme (cream/charcoal/muted gold/estate green), serif-forward typography, spacing rules, and accessible micro-interactions.",
+      "acceptanceCriteria": [
+        "Global styles reflect cream/charcoal/muted-gold/estate-green palette and serif editorial typography.",
+        "Section padding and container widths follow the spec (with responsive adjustments).",
+        "Buttons and links exhibit the specified micro-interactions and remain accessible (contrast + focus states)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define theme tokens and global styling for cream backgrounds, dark charcoal contrasts, muted gold accents, estate green secondary background, serif-forward headings/logo, and micro-interactions (underline grow, gentle scale, subtle hover fill) with accessible focus/contrast. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions to support the luxury palette and typography utilities and ensure container usage aligns with 1280px/max-width intent (without introducing blue/purple scheme). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/common/Container.tsx",
+          "operation": "create",
+          "description": "Add a reusable Container component enforcing the 1280px max-width and responsive padding rules, used across pages/sections. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/common/GoldButton.tsx",
+          "operation": "create",
+          "description": "Create a composed button component implementing the gold-outline + subtle hover fill behavior and accessible focus styles; compose existing UI primitives rather than editing immutable shadcn paths. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Static seasonal product data (Apple/Pear/Plum) wired into Collection grid and Product Detail pages with limited-harvest badge behavior.",
+      "acceptanceCriteria": [
+        "Collection tabs switch between at least Apple/Pear/Plum datasets.",
+        "Each product has: name, harvest window/month, tasting notes, image, and limited-harvest boolean used to render badge when true.",
+        "Product detail pages display the matching product data."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/data/products.ts",
+          "operation": "create",
+          "description": "Add static product datasets for Apple/Pear/Plum including: name, harvest window/month, tasting notes, elevation, limited-harvest boolean, and image references to generated assets: frontend/public/assets/generated/hnk-product-apple.dim_1400x1400.png, frontend/public/assets/generated/hnk-product-pear.dim_1400x1400.png, frontend/public/assets/generated/hnk-product-plum.dim_1400x1400.png. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/home/CollectionPreviewSection.tsx",
+          "operation": "modify",
+          "description": "Wire Apple/Pear/Plum tabs to the static dataset and render the badge when limited-harvest is true; ensure hover zoom and “View Details” navigation use this data. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CollectionPage.tsx",
+          "operation": "modify",
+          "description": "Use the shared static dataset to render the Collection page grid (large imagery, minimal copy, no loud pricing). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Resolve product detail content from route params and render all required fields from the static dataset (including harvest window/month and tasting notes). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Reservation CTAs route into reservation entry point; product detail “Confirm Reservation” creates reservation and shows confirmation state (no pricing emphasis).",
+      "acceptanceCriteria": [
+        "Header “Reserve Harvest” and hero “Reserve” CTAs navigate to a clear reservation entry point.",
+        "Confirming a reservation results in a stored backend record and a visible UI confirmation message/state.",
+        "The flow does not expose pricing as a primary UI element."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/SiteHeader.tsx",
+          "operation": "modify",
+          "description": "Wire “Reserve Harvest” CTA to the reservation entry point (e.g., Collection route or a specific section) and ensure it remains visually distinct with luxury micro-interactions. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/home/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Wire hero “Reserve” CTA to the same reservation entry point and ensure hero “Explore the Orchard” CTA scrolls to the relevant homepage section smoothly. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useSubmitHarvestReservation.ts",
+          "operation": "create",
+          "description": "Add a React Query mutation hook that calls the backend capability submitHarvestReservation (product type + quantity + contact info) and returns the created record id for confirmation UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/reservations/ReservationForm.tsx",
+          "operation": "create",
+          "description": "Create a minimal reservation contact-info form used on product detail to collect necessary contact info for submission (kept luxury/minimal; no pricing emphasis) and show a polished confirmation state on success. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Wire “Confirm Reservation” to submit via useSubmitHarvestReservation using selected product type and quantity; display a polished success confirmation state after submission and keep pricing out of the primary UI. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

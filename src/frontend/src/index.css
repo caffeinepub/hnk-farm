@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.25rem;
+        
+        /* Luxury color palette - Cream, Charcoal, Muted Gold, Estate Green */
+        --cream: 0.97 0.01 60;
+        --charcoal: 0.20 0.01 260;
+        --gold: 0.75 0.08 70;
+        --estate-green: 0.88 0.04 140;
+        
+        --background: var(--cream);
+        --foreground: var(--charcoal);
+        --card: 1 0 0;
+        --card-foreground: var(--charcoal);
+        --popover: 1 0 0;
+        --popover-foreground: var(--charcoal);
+        --primary: var(--charcoal);
+        --primary-foreground: var(--cream);
+        --secondary: var(--gold);
+        --secondary-foreground: var(--charcoal);
+        --muted: 0.95 0.01 60;
+        --muted-foreground: 0.50 0.01 260;
+        --accent: var(--gold);
+        --accent-foreground: var(--charcoal);
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0 0;
+        --border: 0.85 0.01 60;
+        --input: 0.90 0.01 60;
+        --ring: var(--gold);
+    }
+
+    .dark {
+        --background: var(--charcoal);
+        --foreground: var(--cream);
+        --card: 0.25 0.01 260;
+        --card-foreground: var(--cream);
+        --popover: 0.25 0.01 260;
+        --popover-foreground: var(--cream);
+        --primary: var(--cream);
+        --primary-foreground: var(--charcoal);
+        --muted: 0.30 0.01 260;
+        --muted-foreground: 0.70 0.01 60;
+        --accent: var(--gold);
+        --accent-foreground: var(--charcoal);
+        --border: 0.35 0.01 260;
+        --input: 0.30 0.01 260;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+    }
+    
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer components {
+    /* Container */
+    .container-luxury {
+        @apply max-w-[1280px] mx-auto px-6 md:px-12;
+    }
+    
+    /* Section Padding */
+    .section-padding {
+        @apply py-20 md:py-32;
+    }
+    
+    /* Typography */
+    .logo-text {
+        @apply text-2xl font-serif tracking-tight;
+        font-family: 'Playfair Display', 'Georgia', serif;
+    }
+    
+    .hero-headline {
+        @apply text-4xl md:text-6xl lg:text-7xl font-serif leading-tight;
+        font-family: 'Playfair Display', 'Georgia', serif;
+    }
+    
+    .hero-subheadline {
+        @apply text-lg md:text-xl text-white/90;
+    }
+    
+    .section-headline {
+        @apply text-3xl md:text-5xl font-serif;
+        font-family: 'Playfair Display', 'Georgia', serif;
+    }
+    
+    .editorial-text {
+        @apply text-base md:text-lg leading-relaxed;
+        color: oklch(var(--charcoal) / 0.8);
+    }
+    
+    /* Colors */
+    .bg-cream {
+        background-color: oklch(var(--cream));
+    }
+    
+    .bg-charcoal {
+        background-color: oklch(var(--charcoal));
+    }
+    
+    .bg-gold {
+        background-color: oklch(var(--gold));
+    }
+    
+    .bg-estate-green {
+        background-color: oklch(var(--estate-green));
+    }
+    
+    .text-cream {
+        color: oklch(var(--cream));
+    }
+    
+    .text-charcoal {
+        color: oklch(var(--charcoal));
+    }
+    
+    .text-gold {
+        color: oklch(var(--gold));
+    }
+    
+    .border-gold {
+        border-color: oklch(var(--gold));
+    }
+    
+    /* Navigation */
+    .nav-link {
+        @apply relative text-sm tracking-wide transition-colors duration-300;
+        color: oklch(var(--charcoal) / 0.7);
+    }
+    
+    .nav-link:hover {
+        color: oklch(var(--charcoal));
+    }
+    
+    .nav-link::after {
+        content: '';
+        @apply absolute bottom-0 left-1/2 w-0 h-px transition-all duration-500 ease-out;
+        background-color: oklch(var(--gold));
+        transform: translateX(-50%);
+    }
+    
+    .nav-link:hover::after {
+        @apply w-full;
+    }
+    
+    /* Footer Links */
+    .footer-link {
+        @apply text-sm transition-colors duration-300;
+        color: oklch(var(--cream) / 0.7);
+    }
+    
+    .footer-link:hover {
+        color: oklch(var(--gold));
+    }
+    
+    /* Gold Button */
+    .gold-button {
+        @apply px-8 py-3 rounded-none border-2 transition-all duration-500 text-sm tracking-wide font-medium;
+        border-color: oklch(var(--gold));
+        color: oklch(var(--gold));
+        background-color: transparent;
+    }
+    
+    .gold-button:hover:not(:disabled) {
+        background-color: oklch(var(--gold) / 0.1);
+    }
+    
+    .gold-button:focus-visible {
+        @apply outline-none ring-2 ring-offset-2;
+        ring-color: oklch(var(--gold));
+    }
+    
+    .gold-button:disabled {
+        @apply opacity-50 cursor-not-allowed;
+    }
+    
+    .gold-button-filled {
+        background-color: oklch(var(--gold));
+        color: oklch(var(--charcoal));
+    }
+    
+    .gold-button-filled:hover:not(:disabled) {
+        background-color: oklch(var(--gold) / 0.9);
+    }
+    
+    /* Underline Grow Animation */
+    .underline-grow {
+        @apply relative;
+    }
+    
+    .underline-grow::after {
+        content: '';
+        @apply absolute bottom-0 left-1/2 w-0 h-px transition-all duration-500;
+        background-color: oklch(var(--gold));
+        transform: translateX(-50%);
+    }
+    
+    .underline-grow:hover::after {
+        @apply w-full;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .fade-in {
+        animation: fadeIn 0.6s ease-out;
+    }
+    
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+        
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}

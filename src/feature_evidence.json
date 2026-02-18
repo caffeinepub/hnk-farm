@@ -1,0 +1,251 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-global-site-layout-with-a-luxury-header-navigation-and-footer-matching-the-provided-wireframe-transparent-header-over-hero-that-becomes-solid-on-scroll-with-a-thin-1px-divider-left-aligned-serif-logo-text-hnk-farm-nav-links-the-orchard-collection-journey-direct-circle-contact-and-a-primary-cta-button-reserve-harvest-implement-muted-gold-underline-hover-that-grows-from-center-for-nav-items-minimal-spacing-and-smooth-scroll-transitions-to-sections-where-applicable",
+      "featureTitle": "Create the global site layout with a luxury header/navigation and footer, matching the provided wireframe: transparent header over hero that becomes solid on scroll with a thin 1px divider; left-aligned serif logo text “HNK Farm”; nav links “The Orchard”, “Collection”, “Journey”, “Direct Circle”, “Contact”; and a primary CTA button “Reserve Harvest”. Implement muted-gold underline hover that grows from center for nav items, minimal spacing, and smooth scroll transitions to sections where applicable.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/SiteFooter.tsx",
+        "frontend/src/components/layout/SiteHeader.tsx",
+        "frontend/src/hooks/useHeaderScrollState.ts",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-homepage-sections-in-the-specified-emotional-flow-and-layout-1-hero-full-viewport-cinematic-orchard-image-with-slight-dark-gradient-overlay-centered-large-serif-headline-and-subheadline-two-ctas-explore-the-orchard-and-reserve-and-a-soft-scroll-indicator-arrow-2-the-orchard-house-editorial-story-block-asymmetrical-two-column-portrait-image-left-text-right-with-since-1986-a-family-orchard-founded-on-health-serif-quote-style-paragraph-thin-gold-divider-line-and-read-more-cta-3-the-collection-product-grid-section-category-tabs-apple-pear-plum-premium-card-layout-with-large-imagery-minimal-text-harvest-month-tasting-notes-muted-gold-limited-harvest-badge-hover-zoom-scale-1-02-and-view-details-4-bloom-to-harvest-timeline-preview-the-ritual-of-growth-winter-spring-summer-harvest-5-founders-portraits-section-6-direct-circle-section-with-form-7-patron-testimonials-section-and-8-a-final-cta-area-that-reinforces-reservation",
+      "featureTitle": "Implement the homepage sections in the specified emotional flow and layout: (1) Hero (full viewport cinematic orchard image with slight dark gradient overlay, centered large serif headline and subheadline, two CTAs “Explore the Orchard” and “Reserve”, and a soft scroll-indicator arrow), (2) The Orchard House editorial story block (asymmetrical two-column: portrait image left, text right with “Since 1986”, “A Family Orchard”, “Founded on Health”, serif quote-style paragraph, thin gold divider line, and “Read More” CTA), (3) The Collection product grid section (category tabs Apple/Pear/Plum; premium card layout with large imagery, minimal text, harvest month, tasting notes, muted-gold “Limited Harvest” badge, hover zoom scale ~1.02, and “View Details”), (4) Bloom to Harvest timeline preview “The Ritual of Growth” (Winter/Spring/Summer/Harvest), (5) Founders portraits section, (6) Direct Circle section with form, (7) Patron testimonials section, and (8) a final CTA area that reinforces reservation.",
+      "files": [
+        "frontend/src/components/common/Section.tsx",
+        "frontend/src/components/home/CollectionPreviewSection.tsx",
+        "frontend/src/components/home/DirectCircleSection.tsx",
+        "frontend/src/components/home/FinalCtaSection.tsx",
+        "frontend/src/components/home/HeroSection.tsx",
+        "frontend/src/components/home/OrchardHouseSection.tsx",
+        "frontend/src/components/home/TestimonialsSection.tsx",
+        "frontend/src/components/home/TimelinePreviewSection.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-scroll-based-and-reveal-animations-consistent-with-the-luxury-spec-slow-fade-in-transitions-around-0-6s-easing-for-section-entrances-bloom-to-harvest-timeline-phases-reveal-one-at-a-time-as-the-user-scrolls-and-subtle-parallax-movement-for-the-phase-imagery-without-harming-readability-or-performance",
+      "featureTitle": "Add scroll-based and reveal animations consistent with the luxury spec: slow fade-in transitions (around 0.6s easing) for section entrances; Bloom-to-Harvest timeline phases reveal one at a time as the user scrolls; and subtle parallax movement for the phase imagery without harming readability or performance.",
+      "files": [
+        "frontend/src/hooks/useParallax.ts",
+        "frontend/src/hooks/useRevealOnScroll.ts",
+        "frontend/src/hooks/useSequentialReveal.ts",
+        "frontend/src/index.css",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-dedicated-journey-page-for-the-full-bloom-to-harvest-experience-expanding-the-homepage-preview-into-four-phases-winter-spring-summer-harvest-where-each-phase-presents-a-full-bleed-image-and-poetic-text-in-an-editorial-style-with-the-same-luxury-spacing-and-subtle-parallax-reveal-behavior",
+      "featureTitle": "Create a dedicated “Journey” page for the full Bloom-to-Harvest experience, expanding the homepage preview into four phases (Winter, Spring, Summer, Harvest) where each phase presents a full-bleed image and poetic text in an editorial style, with the same luxury spacing and subtle parallax/reveal behavior.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/journey/JourneyPhase.tsx",
+        "frontend/src/pages/JourneyPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-collection-page-and-product-detail-page-s-that-match-the-luxury-layout-collection-lists-seasonal-fruits-without-loud-pricing-product-detail-page-shows-large-image-left-and-product-info-right-name-harvest-window-tasting-notes-elevation-quantity-selector-and-a-confirm-reservation-primary-action-below-include-a-mini-bloom-to-harvest-snippet-soil-philosophy-text-block-and-related-seasonal-fruits",
+      "featureTitle": "Implement a “Collection” page and “Product Detail” page(s) that match the luxury layout: collection lists seasonal fruits without loud pricing; product detail page shows large image left and product info right (name, harvest window, tasting notes, elevation), quantity selector, and a “Confirm Reservation” primary action; below include a mini Bloom-to-Harvest snippet, soil philosophy text block, and related seasonal fruits.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/products/QuantitySelector.tsx",
+        "frontend/src/components/products/RelatedProducts.tsx",
+        "frontend/src/pages/CollectionPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-founders-section-homepage-and-or-dedicated-anchor-section-with-three-black-and-white-portraits-serif-names-a-short-quote-under-each-small-gold-underline-accents-and-editorial-spacing",
+      "featureTitle": "Build the “Founders” section (homepage and/or dedicated anchor section) with three black-and-white portraits, serif names, a short quote under each, small gold underline accents, and editorial spacing.",
+      "files": [
+        "frontend/src/components/home/FoundersSection.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-direct-circle-section-and-a-dedicated-direct-circle-page-that-contains-the-minimal-luxury-form-with-fields-name-email-message-preferred-fruit-interest-plus-a-request-access-submission-button-the-section-page-background-uses-a-soft-estate-green-tone-consistent-with-the-overall-theme",
+      "featureTitle": "Implement the “Direct Circle” section and a dedicated “Direct Circle” page that contains the minimal luxury form with fields: Name, Email, Message, Preferred fruit interest, plus a “Request Access” submission button. The section/page background uses a soft estate green tone consistent with the overall theme.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/forms/DirectCircleForm.tsx",
+        "frontend/src/pages/DirectCirclePage.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-contact-page-section-aligned-with-the-luxury-style-and-include-patron-testimonials-section-from-our-patrons-with-elegant-typography-and-no-star-rating-clutter",
+      "featureTitle": "Implement a “Contact” page/section aligned with the luxury style, and include patron testimonials section “From Our Patrons” with elegant typography and no star-rating clutter.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-establish-and-apply-a-consistent-luxury-visual-theme-across-the-site-cream-backgrounds-dark-charcoal-contrasts-muted-gold-accents-and-an-estate-green-secondary-background-where-specified-serif-forward-typography-for-headings-logo-with-refined-body-type-max-width-container-1280px-desktop-section-padding-120px-generous-whitespace-and-micro-interactions-gold-underline-grow-gentle-scale-subtle-hover-fill-on-outlined-gold-buttons-do-not-use-a-blue-purple-color-scheme",
+      "featureTitle": "Establish and apply a consistent luxury visual theme across the site: cream backgrounds, dark charcoal contrasts, muted gold accents, and an estate green secondary background where specified; serif-forward typography for headings/logo with refined body type; max-width container 1280px; desktop section padding ~120px; generous whitespace; and micro-interactions (gold underline grow, gentle scale, subtle hover fill on outlined gold buttons). Do not use a blue/purple color scheme.",
+      "files": [
+        "frontend/src/components/common/Container.tsx",
+        "frontend/src/components/common/GoldButton.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-static-content-data-for-the-initial-seasonal-products-apple-pear-plum-and-wire-them-to-the-collection-grid-and-product-detail-pages-including-harvest-window-month-and-tasting-notes-and-a-limited-harvest-flag-for-badge-display",
+      "featureTitle": "Add static content/data for the initial seasonal products (Apple, Pear, Plum) and wire them to the Collection grid and Product Detail pages, including harvest window/month and tasting notes, and a “Limited Harvest” flag for badge display.",
+      "files": [
+        "frontend/src/components/home/CollectionPreviewSection.tsx",
+        "frontend/src/data/products.ts",
+        "frontend/src/pages/CollectionPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-reserve-and-reserve-harvest-ctas-to-route-users-into-the-reservation-flow-e-g-to-collection-or-to-a-reservation-section-page-and-ensure-confirm-reservation-on-product-detail-creates-a-backend-reservation-record-and-shows-a-polished-confirmation-state",
+      "featureTitle": "Add the “Reserve” and “Reserve Harvest” CTAs to route users into the reservation flow (e.g., to Collection or to a reservation section/page) and ensure “Confirm Reservation” on product detail creates a backend reservation record and shows a polished confirmation state.",
+      "files": [
+        "frontend/src/components/home/HeroSection.tsx",
+        "frontend/src/components/layout/SiteHeader.tsx",
+        "frontend/src/components/reservations/ReservationForm.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

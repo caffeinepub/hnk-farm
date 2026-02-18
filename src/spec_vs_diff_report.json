@@ -1,0 +1,136 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T16:47:28.001Z",
+  "summary": "Diff adds a full frontend route scaffold (home, journey, collection, product detail, direct circle, contact) with luxury-styled header/footer and multiple homepage sections, plus backend methods for submitting/listing Direct Circle requests and harvest reservations. However, several requirements cannot be confirmed from the provided diff (notably page implementations for Journey/Collection/Product/Contact), and backend persistence appears non-stable (no stable variables shown). The diff also introduces unrequested features like user profile management, extra fruit types, and promotional footer content.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Animations respect reduced-motion preferences where feasible.",
+      "reason": "Reveal/parallax hooks are used, but there is no evidence of reduced-motion handling (e.g., prefers-reduced-motion checks) in the shown files.",
+      "evidence": [
+        "frontend/src/hooks/useRevealOnScroll (not shown; cannot verify)",
+        "frontend/src/hooks/useSequentialReveal (not shown; cannot verify)",
+        "frontend/src/hooks/useParallax (not shown; cannot verify)",
+        "frontend/src/components/journey/JourneyPhase.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Journey page route displays four distinct full-bleed phases (Winter/Spring/Summer/Harvest) with editorial text and smooth reveal/parallax behavior.",
+      "reason": "The route exists, and a JourneyPhase component exists, but the JourneyPage implementation is not shown in the diff summary, so the four-phase composition cannot be verified.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/JourneyPage (not shown)",
+        "frontend/src/components/journey/JourneyPhase.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Collection page and Product Detail pages match the specified luxury layout, including: two-column product detail (image left/info right), elevation field, quantity selector, and below-the-fold mini journey snippet + soil philosophy + related fruits.",
+      "reason": "Routes exist and components (QuantitySelector, RelatedProducts, ReservationForm) exist, but the CollectionPage/ProductDetailPage code is not shown, so layout details (including elevation and below-the-fold sections) cannot be confirmed.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/CollectionPage (not shown)",
+        "frontend/src/pages/ProductDetailPage (not shown)",
+        "frontend/src/components/products/QuantitySelector.tsx",
+        "frontend/src/components/products/RelatedProducts.tsx",
+        "frontend/src/components/reservations/ReservationForm.tsx"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Backend stores Direct Circle requests and reservations in stable state so they persist across upgrades (migration file only if required).",
+      "reason": "State is held in non-stable `var` counters and `Map.empty` maps; no `stable var` storage (or upgrade hooks/migration) is shown, so upgrade persistence is not evidenced.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Contact route/section exists and matches luxury style.",
+      "reason": "The /contact route is registered, but ContactPage implementation is not shown, so existence/styling of the page content cannot be verified.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ContactPage (not shown)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend user profile management (get/save user profiles) with authorization gating.",
+      "reason": "The BuildRequest does not request user profile features; it only asks for storing/listing Direct Circle requests and harvest reservations.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Additional fruit types beyond Apple/Pear/Plum (e.g., cherries and freeform 'other') used in backend and Direct Circle form UI.",
+      "reason": "Requirements specify initial seasonal products/datasets for Apple, Pear, and Plum; cherries/other are not requested for the initial build.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/components/forms/DirectCircleForm.tsx"
+      ]
+    },
+    {
+      "description": "Promotional footer content linking to caffeine.ai and a heart icon ('Built with ... caffeine.ai').",
+      "reason": "Footer requirements mention luxury minimal footer with location/nav/copyright; a vendor promotion is not requested and may conflict with the minimal spec.",
+      "evidence": [
+        "frontend/src/components/layout/SiteFooter.tsx"
+      ]
+    },
+    {
+      "description": "Login/Logout controls in the site header tied to Internet Identity hook behavior.",
+      "reason": "Authentication UI in the header is not requested as part of the luxury marketing site spec (Internet Identity is only mentioned as an allowed auth option, not a required visible header feature).",
+      "evidence": [
+        "frontend/src/components/layout/SiteHeader.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/common/Container.tsx",
+    "frontend/src/components/common/GoldButton.tsx",
+    "frontend/src/components/common/Section.tsx",
+    "frontend/src/components/forms/DirectCircleForm.tsx",
+    "frontend/src/components/home/CollectionPreviewSection.tsx",
+    "frontend/src/components/home/DirectCircleSection.tsx",
+    "frontend/src/components/home/FinalCtaSection.tsx",
+    "frontend/src/components/home/FoundersSection.tsx",
+    "frontend/src/components/home/HeroSection.tsx",
+    "frontend/src/components/home/OrchardHouseSection.tsx",
+    "frontend/src/components/home/TestimonialsSection.tsx",
+    "frontend/src/components/home/TimelinePreviewSection.tsx",
+    "frontend/src/components/journey/JourneyPhase.tsx",
+    "frontend/src/components/layout/SiteFooter.tsx",
+    "frontend/src/components/layout/SiteHeader.tsx",
+    "frontend/src/components/products/QuantitySelector.tsx",
+    "frontend/src/components/products/RelatedProducts.tsx",
+    "frontend/src/components/reservations/ReservationForm.tsx",
+    "frontend/src/data/products.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useHeaderScrollState.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useParallax.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useRevealOnScroll.ts",
+    "frontend/src/hooks/useSequentialReveal.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CollectionPage.tsx",
+    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/DirectCirclePage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/JourneyPage.tsx",
+    "frontend/src/pages/ProductDetailPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

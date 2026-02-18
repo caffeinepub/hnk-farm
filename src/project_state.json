@@ -1,0 +1,178 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "High-end luxury marketing website/UI wireframe for HNK Farm, including homepage sections, product collection and detail pages, and a reservation/contact flow.",
+  "architectural_notes": [
+    "Luxury UI system: generous whitespace; section padding ~120px (desktop); max-width container 1280px; avoid clutter.",
+    "Micro-interactions: gold underline grows from center on hover; slow fade-in (~0.6s ease); gentle scale (1.02) on product hover; smooth scroll transitions.",
+    "Visual style: serif typography; muted gold accents; cream backgrounds; dark charcoal footer; thin 1px dividers; soft gradient overlays on hero imagery.",
+    "Homepage narrative flow: Awe→Trust→Desire→Transparency→Human Connection→Exclusivity→Confidence→Action."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Cinematic orchard hero photograph with mountains and orchards at golden hour, subtle haze (hnk-hero-orchard.dim_2400x1400.png)\n- Orchard House portrait-style image with rustic farmhouse/orchard caretaker editorial feel (hnk-orchard-house-portrait.dim_1600x2000.png)\n- Premium apple product photo on neutral/cream backdrop (hnk-product-apple.dim_1400x1400.png)\n- Premium pear product photo on neutral/cream backdrop (hnk-product-pear.dim_1400x1400.png)\n- Premium plum product photo on neutral/cream backdrop (hnk-product-plum.dim_1400x1400.png)\n- Black-and-white founder portrait 1, editorial lighting (hnk-founder-1-bw.dim_1000x1200.png)\n- Black-and-white founder portrait 2, editorial lighting (hnk-founder-2-bw.dim_1000x1200.png)\n- Black-and-white founder portrait 3, editorial lighting (hnk-founder-3-bw.dim_1000x1200.png)\n- Winter orchard landscape, moody minimal palette (hnk-journey-winter.dim_2400x1400.png)\n- Spring blossom orchard landscape, soft light (hnk-journey-spring.dim_2400x1400.png)\n- Summer orchard canopy landscape, rich texture (hnk-journey-summer.dim_2400x1400.png)\n- Harvest scene with fruit crates/orchard rows, warm tones (hnk-journey-harvest.dim_2400x1400.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-the-global-site-layout-with-a-luxury-header-navigation-and-footer-matching-the-provided-wireframe-transparent-header-over-hero-that-becomes-solid-on-scroll-with-a-thin-1px-divider-left-aligned-serif-logo-text-hnk-farm-nav-links-the-orchard-collection-journey-direct-circle-contact-and-a-primary-cta-button-reserve-harvest-implement-muted-gold-underline-hover-that-grows-from-center-for-nav-items-minimal-spacing-and-smooth-scroll-transitions-to-sections-where-applicable",
+      "title": "Create the global site layout with a luxury header/navigation and footer, matching the provided wireframe: transparent header over hero that becomes solid on scroll with a thin 1px divider; left-aligned serif logo text “HNK Farm”; nav links “The Orchard”, “Collection”, “Journey”, “Direct Circle”, “Contact”; and a primary CTA button “Reserve Harvest”. Implement muted-gold underline hover that grows from center for nav items, minimal spacing, and smooth scroll transitions to sections where applicable.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-homepage-sections-in-the-specified-emotional-flow-and-layout-1-hero-full-viewport-cinematic-orchard-image-with-slight-dark-gradient-overlay-centered-large-serif-headline-and-subheadline-two-ctas-explore-the-orchard-and-reserve-and-a-soft-scroll-indicator-arrow-2-the-orchard-house-editorial-story-block-asymmetrical-two-column-portrait-image-left-text-right-with-since-1986-a-family-orchard-founded-on-health-serif-quote-style-paragraph-thin-gold-divider-line-and-read-more-cta-3-the-collection-product-grid-section-category-tabs-apple-pear-plum-premium-card-layout-with-large-imagery-minimal-text-harvest-month-tasting-notes-muted-gold-limited-harvest-badge-hover-zoom-scale-1-02-and-view-details-4-bloom-to-harvest-timeline-preview-the-ritual-of-growth-winter-spring-summer-harvest-5-founders-portraits-section-6-direct-circle-section-with-form-7-patron-testimonials-section-and-8-a-final-cta-area-that-reinforces-reservation",
+      "title": "Implement the homepage sections in the specified emotional flow and layout: (1) Hero (full viewport cinematic orchard image with slight dark gradient overlay, centered large serif headline and subheadline, two CTAs “Explore the Orchard” and “Reserve”, and a soft scroll-indicator arrow), (2) The Orchard House editorial story block (asymmetrical two-column: portrait image left, text right with “Since 1986”, “A Family Orchard”, “Founded on Health”, serif quote-style paragraph, thin gold divider line, and “Read More” CTA), (3) The Collection product grid section (category tabs Apple/Pear/Plum; premium card layout with large imagery, minimal text, harvest month, tasting notes, muted-gold “Limited Harvest” badge, hover zoom scale ~1.02, and “View Details”), (4) Bloom to Harvest timeline preview “The Ritual of Growth” (Winter/Spring/Summer/Harvest), (5) Founders portraits section, (6) Direct Circle section with form, (7) Patron testimonials section, and (8) a final CTA area that reinforces reservation.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-scroll-based-and-reveal-animations-consistent-with-the-luxury-spec-slow-fade-in-transitions-around-0-6s-easing-for-section-entrances-bloom-to-harvest-timeline-phases-reveal-one-at-a-time-as-the-user-scrolls-and-subtle-parallax-movement-for-the-phase-imagery-without-harming-readability-or-performance",
+      "title": "Add scroll-based and reveal animations consistent with the luxury spec: slow fade-in transitions (around 0.6s easing) for section entrances; Bloom-to-Harvest timeline phases reveal one at a time as the user scrolls; and subtle parallax movement for the phase imagery without harming readability or performance.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dedicated-journey-page-for-the-full-bloom-to-harvest-experience-expanding-the-homepage-preview-into-four-phases-winter-spring-summer-harvest-where-each-phase-presents-a-full-bleed-image-and-poetic-text-in-an-editorial-style-with-the-same-luxury-spacing-and-subtle-parallax-reveal-behavior",
+      "title": "Create a dedicated “Journey” page for the full Bloom-to-Harvest experience, expanding the homepage preview into four phases (Winter, Spring, Summer, Harvest) where each phase presents a full-bleed image and poetic text in an editorial style, with the same luxury spacing and subtle parallax/reveal behavior.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-collection-page-and-product-detail-page-s-that-match-the-luxury-layout-collection-lists-seasonal-fruits-without-loud-pricing-product-detail-page-shows-large-image-left-and-product-info-right-name-harvest-window-tasting-notes-elevation-quantity-selector-and-a-confirm-reservation-primary-action-below-include-a-mini-bloom-to-harvest-snippet-soil-philosophy-text-block-and-related-seasonal-fruits",
+      "title": "Implement a “Collection” page and “Product Detail” page(s) that match the luxury layout: collection lists seasonal fruits without loud pricing; product detail page shows large image left and product info right (name, harvest window, tasting notes, elevation), quantity selector, and a “Confirm Reservation” primary action; below include a mini Bloom-to-Harvest snippet, soil philosophy text block, and related seasonal fruits.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-founders-section-homepage-and-or-dedicated-anchor-section-with-three-black-and-white-portraits-serif-names-a-short-quote-under-each-small-gold-underline-accents-and-editorial-spacing",
+      "title": "Build the “Founders” section (homepage and/or dedicated anchor section) with three black-and-white portraits, serif names, a short quote under each, small gold underline accents, and editorial spacing.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-direct-circle-section-and-a-dedicated-direct-circle-page-that-contains-the-minimal-luxury-form-with-fields-name-email-message-preferred-fruit-interest-plus-a-request-access-submission-button-the-section-page-background-uses-a-soft-estate-green-tone-consistent-with-the-overall-theme",
+      "title": "Implement the “Direct Circle” section and a dedicated “Direct Circle” page that contains the minimal luxury form with fields: Name, Email, Message, Preferred fruit interest, plus a “Request Access” submission button. The section/page background uses a soft estate green tone consistent with the overall theme.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-contact-page-section-aligned-with-the-luxury-style-and-include-patron-testimonials-section-from-our-patrons-with-elegant-typography-and-no-star-rating-clutter",
+      "title": "Implement a “Contact” page/section aligned with the luxury style, and include patron testimonials section “From Our Patrons” with elegant typography and no star-rating clutter.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-and-apply-a-consistent-luxury-visual-theme-across-the-site-cream-backgrounds-dark-charcoal-contrasts-muted-gold-accents-and-an-estate-green-secondary-background-where-specified-serif-forward-typography-for-headings-logo-with-refined-body-type-max-width-container-1280px-desktop-section-padding-120px-generous-whitespace-and-micro-interactions-gold-underline-grow-gentle-scale-subtle-hover-fill-on-outlined-gold-buttons-do-not-use-a-blue-purple-color-scheme",
+      "title": "Establish and apply a consistent luxury visual theme across the site: cream backgrounds, dark charcoal contrasts, muted gold accents, and an estate green secondary background where specified; serif-forward typography for headings/logo with refined body type; max-width container 1280px; desktop section padding ~120px; generous whitespace; and micro-interactions (gold underline grow, gentle scale, subtle hover fill on outlined gold buttons). Do not use a blue/purple color scheme.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-static-content-data-for-the-initial-seasonal-products-apple-pear-plum-and-wire-them-to-the-collection-grid-and-product-detail-pages-including-harvest-window-month-and-tasting-notes-and-a-limited-harvest-flag-for-badge-display",
+      "title": "Add static content/data for the initial seasonal products (Apple, Pear, Plum) and wire them to the Collection grid and Product Detail pages, including harvest window/month and tasting notes, and a “Limited Harvest” flag for badge display.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-reserve-and-reserve-harvest-ctas-to-route-users-into-the-reservation-flow-e-g-to-collection-or-to-a-reservation-section-page-and-ensure-confirm-reservation-on-product-detail-creates-a-backend-reservation-record-and-shows-a-polished-confirmation-state",
+      "title": "Add the “Reserve” and “Reserve Harvest” CTAs to route users into the reservation flow (e.g., to Collection or to a reservation section/page) and ensure “Confirm Reservation” on product detail creates a backend reservation record and shows a polished confirmation state.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Global layout with luxury header/navigation (transparent→solid on scroll), serif logo, muted-gold hover underline, reserve CTA",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Homepage hero section with full-viewport cinematic orchard image, gradient overlay, headline/subhead, CTAs, scroll indicator",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Orchard House editorial story block (asymmetrical two-column image+text) with 'Read More' CTA",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Seasonal Collection product grid (category tabs, large imagery, limited-harvest badge, hover zoom, minimal text/no loud pricing)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Bloom-to-Harvest timeline preview on homepage with scroll-driven phase reveal and subtle parallax; dedicated full page implied",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Founders portrait section (B&W portraits, names, short quotes) with editorial spacing",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Direct Circle section with minimal luxury form (name, email, message, preferred fruit interest) and 'Request Access' CTA",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Patron testimonials section (minimal, no star clutter)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Product detail page layout (large image + product info, quantity selector, confirm reservation CTA, related content blocks)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Luxury minimal footer with location, nav links, copyright (dark charcoal, gold divider, cream text)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Add backend support to store and retrieve form submissions for (a) Direct Circle access requests and (b) harvest reservations/confirmations from product detail (quantity + product + contact info as needed). Provide backend methods to create submissions and to list them for future admin use (no admin UI required).",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "HNK FARM",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

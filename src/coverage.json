@@ -1,0 +1,362 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-17T16:47:28.005Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 12,
+    "implemented": 11,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create the global site layout with a luxury header/navigation and footer, matching the provided wireframe: transparent header over hero that becomes solid on scroll with a thin 1px divider; left-aligned serif logo text “HNK Farm”; nav links “The Orchard”, “Collection”, “Journey”, “Direct Circle”, “Contact”; and a primary CTA button “Reserve Harvest”. Implement muted-gold underline hover that grows from center for nav items, minimal spacing, and smooth scroll transitions to sections where applicable.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/layout/SiteHeader.tsx",
+          "frontend/src/components/layout/SiteFooter.tsx",
+          "frontend/src/hooks/useHeaderScrollState.ts",
+          "frontend/src/index.css"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/layout/SiteHeader.tsx",
+          "frontend/src/components/layout/SiteFooter.tsx",
+          "frontend/src/hooks/useHeaderScrollState.ts",
+          "frontend/src/index.css"
+        ]
+      },
+      {
+        "id": "REQ-10",
+        "summary": "Establish and apply a consistent luxury visual theme across the site: cream backgrounds, dark charcoal contrasts, muted gold accents, and an estate green secondary background where specified; serif-forward typography for headings/logo with refined body type; max-width container 1280px; desktop section padding ~120px; generous whitespace; and micro-interactions (gold underline grow, gentle scale, subtle hover fill on outlined gold buttons). Do not use a blue/purple color scheme.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/common/Container.tsx",
+          "frontend/src/components/common/GoldButton.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/common/Container.tsx",
+          "frontend/src/components/common/GoldButton.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Add static content/data for the initial seasonal products (Apple, Pear, Plum) and wire them to the Collection grid and Product Detail pages, including harvest window/month and tasting notes, and a “Limited Harvest” flag for badge display.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/data/products.ts",
+          "frontend/src/components/home/CollectionPreviewSection.tsx",
+          "frontend/src/pages/CollectionPage.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/data/products.ts",
+          "frontend/src/components/home/CollectionPreviewSection.tsx",
+          "frontend/src/pages/CollectionPage.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Add the “Reserve” and “Reserve Harvest” CTAs to route users into the reservation flow (e.g., to Collection or to a reservation section/page) and ensure “Confirm Reservation” on product detail creates a backend reservation record and shows a polished confirmation state.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/layout/SiteHeader.tsx",
+          "frontend/src/components/home/HeroSection.tsx",
+          "frontend/src/hooks/useSubmitHarvestReservation.ts",
+          "frontend/src/components/reservations/ReservationForm.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/layout/SiteHeader.tsx",
+          "frontend/src/components/home/HeroSection.tsx",
+          "frontend/src/components/reservations/ReservationForm.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement the homepage sections in the specified emotional flow and layout: (1) Hero (full viewport cinematic orchard image with slight dark gradient overlay, centered large serif headline and subheadline, two CTAs “Explore the Orchard” and “Reserve”, and a soft scroll-indicator arrow), (2) The Orchard House editorial story block (asymmetrical two-column: portrait image left, text right with “Since 1986”, “A Family Orchard”, “Founded on Health”, serif quote-style paragraph, thin gold divider line, and “Read More” CTA), (3) The Collection product grid section (category tabs Apple/Pear/Plum; premium card layout with large imagery, minimal text, harvest month, tasting notes, muted-gold “Limited Harvest” badge, hover zoom scale ~1.02, and “View Details”), (4) Bloom to Harvest timeline preview “The Ritual of Growth” (Winter/Spring/Summer/Harvest), (5) Founders portraits section, (6) Direct Circle section with form, (7) Patron testimonials section, and (8) a final CTA area that reinforces reservation.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/components/home/HeroSection.tsx",
+          "frontend/src/components/home/OrchardHouseSection.tsx",
+          "frontend/src/components/home/CollectionPreviewSection.tsx",
+          "frontend/src/components/home/TimelinePreviewSection.tsx",
+          "frontend/src/components/home/DirectCircleSection.tsx",
+          "frontend/src/components/home/TestimonialsSection.tsx",
+          "frontend/src/components/home/FinalCtaSection.tsx",
+          "frontend/src/components/common/Section.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/components/home/HeroSection.tsx",
+          "frontend/src/components/home/OrchardHouseSection.tsx",
+          "frontend/src/components/home/CollectionPreviewSection.tsx",
+          "frontend/src/components/home/TimelinePreviewSection.tsx",
+          "frontend/src/components/home/DirectCircleSection.tsx",
+          "frontend/src/components/home/TestimonialsSection.tsx",
+          "frontend/src/components/home/FinalCtaSection.tsx",
+          "frontend/src/components/common/Section.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Add scroll-based and reveal animations consistent with the luxury spec: slow fade-in transitions (around 0.6s easing) for section entrances; Bloom-to-Harvest timeline phases reveal one at a time as the user scrolls; and subtle parallax movement for the phase imagery without harming readability or performance.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useRevealOnScroll.ts",
+          "frontend/src/hooks/useSequentialReveal.ts",
+          "frontend/src/hooks/useParallax.ts",
+          "frontend/src/index.css",
+          "frontend/src/pages/HomePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useRevealOnScroll.ts",
+          "frontend/src/hooks/useSequentialReveal.ts",
+          "frontend/src/hooks/useParallax.ts",
+          "frontend/src/index.css",
+          "frontend/src/pages/HomePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Create a dedicated “Journey” page for the full Bloom-to-Harvest experience, expanding the homepage preview into four phases (Winter, Spring, Summer, Harvest) where each phase presents a full-bleed image and poetic text in an editorial style, with the same luxury spacing and subtle parallax/reveal behavior.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/JourneyPage.tsx",
+          "frontend/src/components/journey/JourneyPhase.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/JourneyPage.tsx",
+          "frontend/src/components/journey/JourneyPhase.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Implement a “Collection” page and “Product Detail” page(s) that match the luxury layout: collection lists seasonal fruits without loud pricing; product detail page shows large image left and product info right (name, harvest window, tasting notes, elevation), quantity selector, and a “Confirm Reservation” primary action; below include a mini Bloom-to-Harvest snippet, soil philosophy text block, and related seasonal fruits.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CollectionPage.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx",
+          "frontend/src/components/products/QuantitySelector.tsx",
+          "frontend/src/components/products/RelatedProducts.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CollectionPage.tsx",
+          "frontend/src/pages/ProductDetailPage.tsx",
+          "frontend/src/components/products/QuantitySelector.tsx",
+          "frontend/src/components/products/RelatedProducts.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Build the “Founders” section (homepage and/or dedicated anchor section) with three black-and-white portraits, serif names, a short quote under each, small gold underline accents, and editorial spacing.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/home/FoundersSection.tsx",
+          "frontend/src/pages/HomePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/home/FoundersSection.tsx",
+          "frontend/src/pages/HomePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Implement the “Direct Circle” section and a dedicated “Direct Circle” page that contains the minimal luxury form with fields: Name, Email, Message, Preferred fruit interest, plus a “Request Access” submission button. The section/page background uses a soft estate green tone consistent with the overall theme.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/DirectCirclePage.tsx",
+          "frontend/src/components/forms/DirectCircleForm.tsx",
+          "frontend/src/hooks/useSubmitDirectCircleRequest.ts",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/DirectCirclePage.tsx",
+          "frontend/src/components/forms/DirectCircleForm.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Add backend support to store and retrieve form submissions for (a) Direct Circle access requests and (b) harvest reservations/confirmations from product detail (quantity + product + contact info as needed). Provide backend methods to create submissions and to list them for future admin use (no admin UI required).",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-9",
+        "summary": "Implement a “Contact” page/section aligned with the luxury style, and include patron testimonials section “From Our Patrons” with elegant typography and no star-rating clutter.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/ContactPage.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/ContactPage.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/public/assets/generated/hnk-founder-1-bw.dim_1000x1200.png",
+    "frontend/public/assets/generated/hnk-founder-2-bw.dim_1000x1200.png",
+    "frontend/public/assets/generated/hnk-founder-3-bw.dim_1000x1200.png",
+    "frontend/public/assets/generated/hnk-hero-orchard.dim_2400x1400.png",
+    "frontend/public/assets/generated/hnk-journey-harvest.dim_2400x1400.png",
+    "frontend/public/assets/generated/hnk-journey-spring.dim_2400x1400.png",
+    "frontend/public/assets/generated/hnk-journey-summer.dim_2400x1400.png",
+    "frontend/public/assets/generated/hnk-journey-winter.dim_2400x1400.png",
+    "frontend/public/assets/generated/hnk-orchard-house-portrait.dim_1600x2000.png",
+    "frontend/public/assets/generated/hnk-product-apple.dim_1400x1400.png",
+    "frontend/public/assets/generated/hnk-product-pear.dim_1400x1400.png",
+    "frontend/public/assets/generated/hnk-product-plum.dim_1400x1400.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/common/Container.tsx",
+    "frontend/src/components/common/GoldButton.tsx",
+    "frontend/src/components/common/Section.tsx",
+    "frontend/src/components/forms/DirectCircleForm.tsx",
+    "frontend/src/components/home/CollectionPreviewSection.tsx",
+    "frontend/src/components/home/DirectCircleSection.tsx",
+    "frontend/src/components/home/FinalCtaSection.tsx",
+    "frontend/src/components/home/FoundersSection.tsx",
+    "frontend/src/components/home/HeroSection.tsx",
+    "frontend/src/components/home/OrchardHouseSection.tsx",
+    "frontend/src/components/home/TestimonialsSection.tsx",
+    "frontend/src/components/home/TimelinePreviewSection.tsx",
+    "frontend/src/components/journey/JourneyPhase.tsx",
+    "frontend/src/components/layout/SiteFooter.tsx",
+    "frontend/src/components/layout/SiteHeader.tsx",
+    "frontend/src/components/products/QuantitySelector.tsx",
+    "frontend/src/components/products/RelatedProducts.tsx",
+    "frontend/src/components/reservations/ReservationForm.tsx",
+    "frontend/src/config.ts",
+    "frontend/src/data/products.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useHeaderScrollState.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useParallax.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useRevealOnScroll.ts",
+    "frontend/src/hooks/useSequentialReveal.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/CollectionPage.tsx",
+    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/DirectCirclePage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/JourneyPage.tsx",
+    "frontend/src/pages/ProductDetailPage.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}
